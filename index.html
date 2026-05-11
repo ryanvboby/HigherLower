@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Higher Lower | Classic Mode</title>
+    <link rel="stylesheet" href="./src/styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true">HL</span>
+          <div>
+            <p class="eyebrow">Classic mode</p>
+            <h1>Higher Lower</h1>
+          </div>
+        </div>
+
+        <div class="score-strip" aria-label="Game stats">
+          <div class="score-stat">
+            <span>Score</span>
+            <strong id="score">0</strong>
+          </div>
+          <div class="score-stat">
+            <span>Best</span>
+            <strong id="best-score">0</strong>
+          </div>
+          <div class="score-stat">
+            <span>Round</span>
+            <strong id="round">1</strong>
+          </div>
+        </div>
+      </header>
+
+      <section class="player-card" id="player-card">
+        <form class="player-form" id="player-form" autocomplete="off">
+          <label for="player-name">Player name</label>
+          <input
+            id="player-name"
+            name="playerName"
+            type="text"
+            maxlength="24"
+            placeholder="Enter your name"
+            required
+          />
+          <button class="start-button" id="start-button" type="submit">Start game</button>
+        </form>
+        <p id="player-status">Enter a name to begin.</p>
+      </section>
+
+      <main class="game-board" aria-live="polite">
+        <section class="panel panel-known" id="left-panel">
+          <div class="panel-topline">
+            <span class="chip">Known</span>
+            <span class="code" id="left-code">--</span>
+          </div>
+
+          <div class="condition-copy">
+            <p class="chapter" id="left-group">--</p>
+            <h2 id="left-name">Loading data...</h2>
+          </div>
+
+          <div class="metric-box">
+            <span id="left-metric-label">Total episodes</span>
+            <strong id="left-value">--</strong>
+          </div>
+        </section>
+
+        <div class="versus" aria-hidden="true">VS</div>
+
+        <section class="panel panel-choice" id="right-panel">
+          <div class="panel-topline">
+            <span class="chip">Challenger</span>
+            <span class="code" id="right-code">--</span>
+          </div>
+
+          <div class="condition-copy">
+            <p class="chapter" id="right-group">--</p>
+            <h2 id="right-name">Loading data...</h2>
+          </div>
+
+          <div class="metric-box metric-box-hidden" id="right-metric-box">
+            <span id="right-metric-label">Total episodes</span>
+            <strong id="right-value">?</strong>
+          </div>
+
+          <div class="choice-actions" id="choice-actions">
+            <button class="choice-button higher" id="higher-button" type="button">
+              Higher
+            </button>
+            <button class="choice-button lower" id="lower-button" type="button">
+              Lower
+            </button>
+            <button class="choice-button play-again" id="inline-restart-button" type="button" hidden>
+              Play again
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <section class="result-panel" id="result-panel" hidden>
+        <div>
+          <p class="eyebrow" id="result-eyebrow">Result</p>
+          <h2 id="result-title">Ready</h2>
+          <p id="result-copy"></p>
+        </div>
+        <button class="restart-button" id="restart-button" type="button">Play again</button>
+      </section>
+
+      <section class="leaderboard-panel" aria-labelledby="leaderboard-title">
+        <div class="leaderboard-header">
+          <div>
+            <p class="eyebrow">Local rankings</p>
+            <h2 id="leaderboard-title">Leaderboard</h2>
+          </div>
+          <button class="clear-button" id="clear-leaderboard-button" type="button">
+            Clear
+          </button>
+        </div>
+        <ol class="leaderboard-list" id="leaderboard-list"></ol>
+      </section>
+
+      <footer class="game-footer">
+        <span id="source-note">Metric: finished consultant episodes, 1998-2025.</span>
+      </footer>
+    </div>
+
+    <script src="./data/game-data.js"></script>
+    <script src="./src/app.js"></script>
+  </body>
+</html>
